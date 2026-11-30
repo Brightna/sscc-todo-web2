@@ -1,0 +1,33 @@
+# CI — Pull Request마다 화면 코드를 검사하고, main에 들어간 Commit도 한 번 더 확인한다.
+#
+#   1. 문법 검사  — js/ 세 파일에 문법 오류가 없는가
+#   2. API 호출 테스트 — tests/api.test.js (가짜 fetch로 Method · 주소 · 본문 확인)
+#
+# 배포(CD)는 Cloudflare Pages가 main에 들어온 Commit을 받아 한다.
+# main 보호 규칙으로 test가 통과한 것만 main에 들어가므로, 테스트를 통과한 화면만 배포된다.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test: # main 보호 규칙의 «Require status checks»에 이 이름(test)을 넣는다
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 문법 검사
+        run: |
+          node --check js/config.js
+          node --check js/api.js
+          node --check js/app.js
+      - name: API 호출 테스트
+        run: node --test # tests/의 *.test.js를 찾아 돌린다
