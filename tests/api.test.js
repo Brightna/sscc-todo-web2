@@ -30,6 +30,19 @@ const last = () => calls.at(-1);
 const sentJson = () => JSON.parse(last().body);
 const isJson = () => (last().headers.get("content-type") || "").includes("application/json");
 
+test("마감일 등록 → POST /todos, 본문 {title, due_date}", async () => {
+  await createTodo("공부하기", "2027-01-15");
+  assert.equal(last().method, "POST");
+  assert.equal(last().url, `${API_BASE}/todos`);
+  assert.ok(isJson());
+  assert.deepEqual(sentJson(), { title: "공부하기", due_date: "2027-01-15" });
+});
+
+test("날짜 입력이 비어 있으면 due_date 생략", async () => {
+  await createTodo("공부하기", "");
+  assert.deepEqual(sentJson(), { title: "공부하기" });
+});
+
 test("목록 — GET /todos", async () => {
   assert.deepEqual(await listTodos(), []);
   assert.equal(last().method, "GET");
