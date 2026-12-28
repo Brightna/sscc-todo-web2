@@ -36,7 +36,14 @@ function render(todos) {
     del.textContent = "삭제";
     del.onclick = () => run(() => deleteTodo(todo.id));
 
-    li.append(box, title, edit, del);
+    li.append(box, title);
+    if (todo.due_date) {
+      const dueDate = document.createElement("time");
+      dueDate.dateTime = todo.due_date;
+      dueDate.textContent = `마감일 ${todo.due_date}`;
+      li.append(dueDate);
+    }
+    li.append(edit, del);
     list.append(li);
   }
 }
@@ -59,9 +66,11 @@ async function run(action) {
 document.getElementById("new-form").onsubmit = (e) => {
   e.preventDefault();
   const input = document.getElementById("new-title");
+  const dueDate = document.getElementById("new-due-date");
   run(async () => {
-    await createTodo(input.value);
+    await createTodo(input.value, dueDate.value);
     input.value = "";
+    dueDate.value = "";
   });
 };
 

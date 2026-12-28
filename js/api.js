@@ -15,11 +15,13 @@ export async function listTodos() {
 }
 
 // 등록
-export async function createTodo(title) {
+export async function createTodo(title, dueDate) {
+  const body = { title };
+  if (dueDate) body.due_date = dueDate;
   const res = await fetch(`${API_BASE}/todos`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title }),
+    body: JSON.stringify(body),
   });
   return check(res, "POST /todos");
 }
