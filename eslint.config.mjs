@@ -5,5 +5,5 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".npm-cache/**", "js/**", "tests/**"]),
+  globalIgnores([".npm-cache/**"]),
 ]);

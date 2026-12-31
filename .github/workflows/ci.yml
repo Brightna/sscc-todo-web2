@@ -2,7 +2,7 @@
 #
 # 의존성을 설치하고 린트, 타입 검사, API 호출 테스트, 빌드를 실행한다.
 #
-# 배포(CD)는 Cloudflare Pages가 main에 들어온 Commit을 받아 한다.
+# 배포(CD)는 Vercel이 main에 들어온 Commit을 받아 한다.
 # main 보호 규칙으로 test가 통과한 것만 main에 들어가므로, 테스트를 통과한 화면만 배포된다.
 
 name: CI
